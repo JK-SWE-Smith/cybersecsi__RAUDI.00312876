@@ -1,10 +1,17 @@
-class Errors: 
+class Errors:
+
     def github_request():
-        return Exception("[-] ERROR In get_latest_github_tag_no_browser_download: request and parsing json failed.")
+        """Handle GitHub request errors"""
+        raise Exception("GitHub request failed")
+
     def gitlab_request():
-        return Exception("[-] ERROR In get_latest_gitlab: request and parsing json failed.")
+        """Handle GitLab request errors"""
+        raise Exception("GitLab request failed")
+
     def gitlab_not_found():
-        return Exception("[-] ERROR gitlab repository not found.")
+        """Handle GitLab not found errors"""
+        raise Exception("GitLab resource not found")
 
     def connection_error(repo, status_code, message):
-        return ConnectionError("repo: \"{}\" status_code: {} error: {}".format(repo, status_code, message))
+        """Handle connection errors with repository, status code, and message"""
+        raise Exception(f"Connection error for {repo}: {status_code} - {message}")
