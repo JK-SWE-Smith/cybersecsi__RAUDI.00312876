@@ -188,7 +188,7 @@ def get_gitlab_id_project(owner, project):
     Returns:
         [type]: [description]
     """
-    expected_path = "{}/public/{}".format(owner, project)
+    expected_path = "{}/{}".format(project, owner)
     try:
         url = "{base}?search={project}".format(base=GITLAB_API['base'], project=project)
         r = requests.get(url)
