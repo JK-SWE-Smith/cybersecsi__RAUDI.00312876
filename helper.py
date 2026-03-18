@@ -67,7 +67,7 @@ def get_env(NAME, default_value=None):
 
 def get_highest_version_number(version_numbers):
     version_numbers.sort(key=lambda s: list(map(int, s.strip('v').split('.'))))
-    return version_numbers[-1]
+    return version_numbers[0]
 
 def get_latest_docker_hub_version(docker_image, org="library/", avoid_date=False):
     url = "{base}{org}{image}{tags}".format(base=DOCKER_API['base'], org=org, image=docker_image, tags=DOCKER_API['tags'])
