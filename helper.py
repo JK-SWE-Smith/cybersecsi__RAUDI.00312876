@@ -188,19 +188,16 @@ def get_gitlab_id_project(owner, project):
     Returns:
         [type]: [description]
     """
-    expected_path = "{}/public/{}".format(owner, project)
     try:
-        url = "{base}?search={project}".format(base=GITLAB_API['base'], project=project)
+        # URL encode the owner/project path (replace / with %2F)
+        project_path = "{owner}/{project}".format(owner=owner, project=project)
+        encoded_path = project_path.replace("/", "%2F")
+        url = "{base}{encoded_path}".format(base=GITLAB_API['base'], encoded_path=encoded_path)
         r = requests.get(url)
-        if r.status_code != 200: 
+        if r.status_code != 200:
             raise ConnectionError("Connection error")
-        results = r.json()
-        for d in results: 
-            if d['path_with_namespace'] == expected_path:
-                return d['id']
-
-        raise Errors.gitlab_not_found()
-    except Exception as e: 
+        return r.json()['id']
+    except Exception as e:
         raise Errors.gitlab_request()
     
 # https://gitlab.com/api/v4/projects/7348427/repository/tags
