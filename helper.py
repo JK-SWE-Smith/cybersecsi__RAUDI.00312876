@@ -327,9 +327,14 @@ def create_tool_folder(tool_name, template):
 
 
 def clean_version(v):
-    v = re.sub('[-_]', '.', v) # 1.2.0-beta.2
-    v = re.sub('[a-zA-Z]', '', v)
-    v = v.replace('..', '.')
-    v = v.strip()
-    v = v.strip('.')
+    """Cleans a version string by removing the 'v' prefix if present
+    
+    Args:
+        v (String): The version string to be cleaned
+        
+    Returns:
+        String: The cleaned version string
+    """
+    if v.startswith('v') or v.startswith('V'):
+        return v[1:]
     return v
