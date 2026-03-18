@@ -189,19 +189,6 @@ def get_gitlab_id_project(owner, project):
         [type]: [description]
     """
     expected_path = "{}/public/{}".format(owner, project)
-    try:
-        url = "{base}?search={project}".format(base=GITLAB_API['base'], project=project)
-        r = requests.get(url)
-        if r.status_code != 200: 
-            raise ConnectionError("Connection error")
-        results = r.json()
-        for d in results: 
-            if d['path_with_namespace'] == expected_path:
-                return d['id']
-
-        raise Errors.gitlab_not_found()
-    except Exception as e: 
-        raise Errors.gitlab_request()
     
 # https://gitlab.com/api/v4/projects/7348427/repository/tags
 def get_latest_gitlab_tag(owner, project):
@@ -327,9 +314,14 @@ def create_tool_folder(tool_name, template):
 
 
 def clean_version(v):
-    v = re.sub('[-_]', '.', v) # 1.2.0-beta.2
-    v = re.sub('[a-zA-Z]', '', v)
-    v = v.replace('..', '.')
-    v = v.strip()
-    v = v.strip('.')
+    """Cleans a version string by removing the 'v' prefix if present
+    
+    Args:
+        v (String): The version string to be cleaned
+        
+    Returns:
+        String: The cleaned version string
+    """
+    if v.startswith('v') or v.startswith('V'):
+        return v[1:]
     return v
