@@ -150,13 +150,6 @@ def get_latest_github_tag_no_browser_download(repo):
 
     data = [result for result in results if re.match(regex, result['name'])]
     versions = [d["name"] for d in data]
-    if len(versions) > 0:
-        latest_version = get_highest_version_number(versions)
-        index = next((i for i, item in enumerate(data) if item["name"] == latest_version), -1)
-        return {
-            'url': data[index]['tarball_url'],
-            'version': latest_version
-        }
 
 
 def get_latest_github_commit(repo):
