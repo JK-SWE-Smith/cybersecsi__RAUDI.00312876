@@ -138,12 +138,9 @@ def get_latest_github_release_no_browser_download(repo):
 def get_latest_github_tag_no_browser_download(repo):
     try:
         url = "{base}{repo}{tags}".format(base=GITHUB_API['base'], repo=repo, tags=GITHUB_API['tags'])
-        r = requests.get(url, headers=get_github_headers())
         results = r.json()
     except Exception as e: 
         raise Errors.github_request()
-
-    regex = '^[v]?\d{1,4}(\.\d+)*$' # Only digits and dots (avoid Date-based tags)
     if r.status_code != 200:
         # TODO Check that an error always return message val
         raise Errors.connection_error(repo, r.status_code, results['message'])
@@ -195,9 +192,6 @@ def get_gitlab_id_project(owner, project):
         if r.status_code != 200: 
             raise ConnectionError("Connection error")
         results = r.json()
-        for d in results: 
-            if d['path_with_namespace'] == expected_path:
-                return d['id']
 
         raise Errors.gitlab_not_found()
     except Exception as e: 
