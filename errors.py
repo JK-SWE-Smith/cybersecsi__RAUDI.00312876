@@ -7,4 +7,5 @@ class Errors:
         return Exception("[-] ERROR gitlab repository not found.")
 
     def connection_error(repo, status_code, message):
-        return ConnectionError("repo: \"{}\" status_code: {} error: {}".format(repo, status_code, message))
+        """TODO: Implement this function"""
+        return Exception(f"[-] ERROR: Connection error for {repo}. Status code: {status_code}. Message: {message}")
