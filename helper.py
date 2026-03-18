@@ -195,9 +195,6 @@ def get_gitlab_id_project(owner, project):
         if r.status_code != 200: 
             raise ConnectionError("Connection error")
         results = r.json()
-        for d in results: 
-            if d['path_with_namespace'] == expected_path:
-                return d['id']
 
         raise Errors.gitlab_not_found()
     except Exception as e: 
